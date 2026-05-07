@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>MyKart — Gear Up for What You Love</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0F2044;--navy-dark:#091530;--teal:#0EA5A0;--teal-h:#0C8F8A;
+  --green:#16A34A;--red:#DC2626;--bg:#F2F5F8;--surface:#fff;
+  --text:#111827;--muted:#6B7280;--border:#E2E8F0;
+  --shadow:0 2px 16px rgba(0,0,0,0.07);--radius:12px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.header{background:var(--navy);color:#fff;padding:0 24px;height:64px;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:200;box-shadow:0 2px 12px rgba(0,0,0,0.25)}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;flex-shrink:0;cursor:pointer}
+.logo-box{background:var(--teal);color:#fff;font-weight:800;font-size:15px;padding:4px 10px;border-radius:6px;letter-spacing:-0.5px}
+.logo-text{color:#fff;font-weight:700;font-size:20px;letter-spacing:-0.5px}
+.logo-text span{color:#5EEAD4}
+.search-wrap{flex:1;max-width:520px;position:relative}
+.search-wrap input{width:100%;padding:10px 16px 10px 42px;border-radius:8px;border:none;font-size:14px;font-family:'Poppins',sans-serif;outline:none;background:#fff;color:var(--text)}
+.search-wrap::before{content:'🔍';position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:14px}
+.header-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.hbtn{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);color:#fff;padding:8px 16px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;font-family:'Poppins',sans-serif;transition:all 0.15s;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.hbtn:hover{background:rgba(255,255,255,0.22)}
+.hbtn.teal{background:var(--teal);border-color:var(--teal)}
+.hbtn.teal:hover{background:var(--teal-h)}
+.cart-badge{background:#5EEAD4;color:var(--navy);width:18px;height:18px;border-radius:50%;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.account-wrap{position:relative}
+.account-dd{display:none;position:absolute;right:0;top:calc(100% + 8px);background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:8px;min-width:180px;box-shadow:var(--shadow);z-index:300}
+.account-dd.open{display:block}
+.account-dd a{display:block;padding:9px 14px;border-radius:8px;font-size:13px;color:var(--text);text-decoration:none;transition:background 0.1s}
+.account-dd a:hover{background:var(--bg)}
+.account-dd .dd-name{padding:10px 14px;font-size:12px;color:var(--muted);border-bottom:1px solid var(--border);margin-bottom:4px}
+.nav-strip{background:var(--navy-dark);padding:0 24px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.nav-strip::-webkit-scrollbar{display:none}
+.nav-pill{flex-shrink:0;padding:10px 18px;font-size:13px;font-weight:500;color:rgba(255,255,255,0.7);cursor:pointer;border-bottom:2px solid transparent;transition:all 0.15s;white-space:nowrap}
+.nav-pill:hover,.nav-pill.active{color:#fff;border-bottom-color:var(--teal)}
+.hero{background:linear-gradient(135deg,#0F2044 0%,#0C2E4A 50%,#0F2044 100%);padding:44px 32px;display:flex;align-items:center;overflow:hidden;position:relative;min-height:200px}
+.hero::before{content:'';position:absolute;right:-60px;top:-60px;width:380px;height:380px;background:radial-gradient(circle,rgba(14,165,160,0.22) 0%,transparent 65%);border-radius:50%}
+.hero::after{content:'⚾ 🏏 🎸 ✈️ 🏋️';position:absolute;right:40px;top:50%;transform:translateY(-50%);font-size:32px;letter-spacing:6px;opacity:0.12;pointer-events:none}
+.hero-content{z-index:1;max-width:520px}
+.hero-tag{display:inline-block;background:var(--teal);color:#fff;font-size:11px;font-weight:700;padding:3px 10px;border-radius:4px;text-transform:uppercase;letter-spacing:1px;margin-bottom:14px}
+.hero h1{font-size:clamp(22px,3.5vw,44px);font-weight:800;color:#fff;line-height:1.15;letter-spacing:-0.5px;margin-bottom:10px}
+.hero h1 span{color:#5EEAD4}
+.hero p{color:rgba(255,255,255,0.65);font-size:14px;margin-bottom:20px;line-height:1.6}
+.hero-cta{display:inline-flex;align-items:center;gap:8px;background:var(--teal);color:#fff;padding:12px 24px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;border:none;font-family:'Poppins',sans-serif;transition:background 0.15s}
+.hero-cta:hover{background:var(--teal-h)}
+.hero-stats{display:flex;gap:28px;margin-top:24px}
+.hero-stat strong{display:block;font-size:20px;font-weight:800;color:#5EEAD4}
+.hero-stat span{font-size:11px;color:rgba(255,255,255,0.55);text-transform:uppercase;letter-spacing:0.5px}
+main{padding:24px 24px 100px;max-width:1400px;margin:0 auto}
+.section-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.section-hd h2{font-size:18px;font-weight:700}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.product-card{background:var(--surface);border-radius:var(--radius);border:1px solid var(--border);overflow:hidden;cursor:pointer;transition:transform 0.2s,box-shadow 0.2s}
+.product-card:hover{transform:translateY(-4px);box-shadow:0 8px 32px rgba(0,0,0,0.1)}
+.product-img{height:160px;display:flex;align-items:center;justify-content:center;font-size:60px;background:var(--bg);position:relative}
+.badge{position:absolute;top:10px;left:10px;background:var(--red);color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;text-transform:uppercase}
+.badge.teal{background:var(--teal)} .badge.navy{background:var(--navy)}
+.product-body{padding:12px}
+.product-cat{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px}
+.product-name{font-size:13px;font-weight:600;margin-bottom:6px;line-height:1.35;min-height:36px}
+.product-rating{display:flex;align-items:center;gap:5px;margin-bottom:8px}
+.stars{color:#F59E0B;font-size:11px} .review-count{font-size:11px;color:var(--muted)}
+.product-price{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}
+.price-cur{font-size:18px;font-weight:700} .price-mrp{font-size:12px;color:var(--muted);text-decoration:line-through}
+.price-off{font-size:12px;color:var(--green);font-weight:600}
+.add-btn{width:100%;padding:9px;border-radius:8px;background:var(--navy);color:#fff;border:none;font-size:13px;font-weight:600;cursor:pointer;font-family:'Poppins',sans-serif;transition:background 0.15s}
+.add-btn:hover{background:var(--navy-dark)}
+.orders-section{display:none}
+.order-row{background:var(--surface);border-radius:var(--radius);border:1px solid var(--border);padding:16px 20px;margin-bottom:10px;display:flex;align-items:center;gap:16px}
+.order-emoji{width:48px;height:48px;background:var(--bg);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.order-info{flex:1;min-width:0}
+.order-id{font-size:11px;color:var(--muted);font-family:monospace;margin-bottom:2px}
+.order-name{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.order-date{font-size:12px;color:var(--muted);margin-top:2px}
+.order-price{font-size:14px;font-weight:700;color:var(--navy);flex-shrink:0}
+.status-pill{padding:4px 10px;border-radius:20px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.4px;flex-shrink:0}
+.s-confirmed{background:#DBEAFE;color:#1E40AF} .s-refunded{background:#D1FAE5;color:#065F46} .s-shipped{background:#FEF3C7;color:#92400E}
+.order-link{font-size:12px;color:var(--teal);text-decoration:none;font-weight:500;flex-shrink:0}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:400;display:none;backdrop-filter:blur(2px)}
+.overlay.open{display:block}
+.cart-drawer{position:fixed;right:0;top:0;bottom:0;width:min(400px,92vw);background:var(--surface);z-index:401;transform:translateX(100%);transition:transform 0.3s cubic-bezier(0.4,0,0.2,1);display:flex;flex-direction:column;box-shadow:-8px 0 40px rgba(0,0,0,0.15)}
+.cart-drawer.open{transform:translateX(0)}
+.drawer-hd{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.drawer-hd h3{font-size:18px;font-weight:700}
+.close-x{width:34px;height:34px;border-radius:8px;border:1px solid var(--border);background:none;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center}
+.cart-body{flex:1;overflow-y:auto;padding:16px 24px}
+.cart-empty{text-align:center;padding:50px 0;color:var(--muted)}
+.cart-empty div{font-size:48px;margin-bottom:12px}
+.cart-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
+.ci-icon{width:48px;height:48px;background:var(--bg);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.ci-info{flex:1;min-width:0} .ci-name{font-size:13px;font-weight:600} .ci-qty{font-size:12px;color:var(--muted)} .ci-price{font-size:13px;font-weight:700;color:var(--navy)}
+.ci-rm{background:none;border:none;color:var(--muted);cursor:pointer;font-size:16px;padding:4px}
+.cart-footer{padding:20px 24px;border-top:1px solid var(--border)}
+.cart-total{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.cart-total span{font-size:14px;color:var(--muted)} .cart-total strong{font-size:20px;font-weight:700}
+.cart-sub{font-size:12px;color:var(--green);margin-bottom:16px;text-align:right}
+.checkout-btn{width:100%;padding:14px;border-radius:10px;background:var(--teal);color:#fff;border:none;font-size:15px;font-weight:700;cursor:pointer;font-family:'Poppins',sans-serif;transition:background 0.15s}
+.checkout-btn:hover{background:var(--teal-h)}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:500;display:none;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+.modal-overlay.open{display:flex}
+.modal-box{background:var(--surface);border-radius:16px;padding:36px;width:min(440px,90vw);box-shadow:0 24px 80px rgba(0,0,0,0.2)}
+.modal-box h3{font-size:22px;font-weight:800;margin-bottom:4px}
+.modal-box p.sub{font-size:14px;color:var(--muted);margin-bottom:24px}
+.fld{margin-bottom:14px} .fld label{display:block;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--muted);margin-bottom:6px}
+.fld input{width:100%;padding:11px 14px;border-radius:10px;border:1.5px solid var(--border);font-size:14px;font-family:'Poppins',sans-serif;color:var(--text);outline:none;transition:border-color 0.15s}
+.fld input:focus{border-color:var(--teal)}
+.err{color:var(--red);font-size:12px;margin-top:8px;display:none} .err.show{display:block}
+.modal-btn{width:100%;padding:13px;border-radius:10px;background:var(--navy);color:#fff;border:none;font-size:14px;font-weight:700;cursor:pointer;font-family:'Poppins',sans-serif;margin-top:6px;transition:background 0.15s}
+.modal-btn:hover{background:var(--navy-dark)}
+.modal-switch{text-align:center;margin-top:16px;font-size:13px;color:var(--muted)}
+.modal-switch a{color:var(--teal);text-decoration:none;font-weight:600}
+.modal-close{display:block;text-align:center;margin-top:12px;font-size:12px;color:var(--muted);cursor:pointer;text-decoration:none}
+.aria-fab{position:fixed;bottom:28px;right:28px;z-index:300;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}
+.aria-fab-btn{width:56px;height:56px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 4px 20px rgba(14,165,160,0.45);transition:transform 0.2s,box-shadow 0.2s;border:none;cursor:pointer}
+.aria-fab-btn:hover{transform:scale(1.06);box-shadow:0 8px 28px rgba(14,165,160,0.55)}
+.aria-fab-label{font-size:10px;font-weight:700;color:var(--navy);background:#fff;padding:2px 8px;border-radius:20px;box-shadow:0 2px 8px rgba(0,0,0,0.12);letter-spacing:0.3px}
+.aria-panel{position:fixed;right:28px;bottom:100px;width:min(380px,94vw);height:min(580px,85vh);background:#0a0e1a;border-radius:20px;z-index:301;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,0.4);transform:scale(0.9) translateY(20px);opacity:0;pointer-events:none;transition:all 0.25s cubic-bezier(0.4,0,0.2,1);transform-origin:bottom right}
+.aria-panel.open{transform:scale(1) translateY(0);opacity:1;pointer-events:all}
+.aria-hd{background:#111827;padding:14px 18px;display:flex;align-items:center;gap:12px;flex-shrink:0;border-bottom:1px solid rgba(255,255,255,0.06)}
+.aria-avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#0EA5A0,#5EEAD4);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.aria-hd-info h4{font-size:14px;font-weight:700;color:#F0F0FF;margin-bottom:1px}
+.aria-hd-info span{font-size:11px;color:#4CAF7D;display:flex;align-items:center;gap:4px}
+.aria-hd-info span::before{content:'';width:6px;height:6px;background:#4CAF7D;border-radius:50%;display:inline-block}
+.aria-close{margin-left:auto;background:none;border:none;color:#666;font-size:18px;cursor:pointer;padding:4px}
+.aria-messages{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin;scrollbar-color:#1e2a3a transparent}
+.aria-messages::-webkit-scrollbar{width:4px} .aria-messages::-webkit-scrollbar-thumb{background:#1e2a3a;border-radius:4px}
+.amsg{max-width:85%;animation:msgIn 0.2s ease}
+@keyframes msgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.amsg.user{align-self:flex-end} .amsg.bot{align-self:flex-start}
+.amsg .bubble{padding:10px 13px;border-radius:16px;font-size:13px;line-height:1.55;word-break:break-word}
+.amsg.user .bubble{background:linear-gradient(135deg,#0EA5A0,#5EEAD4);color:#0a0e1a;border-bottom-right-radius:4px;font-weight:500}
+.amsg.bot .bubble{background:#1a2235;color:#E8EDF5;border:1px solid rgba(255,255,255,0.06);border-bottom-left-radius:4px}
+.amsg .ts{font-size:10px;color:#444;margin-top:3px;padding:0 4px} .amsg.user .ts{text-align:right}
+.typing{display:none;align-self:flex-start} .typing.show{display:flex}
+.typing .bubble{display:flex;align-items:center;gap:4px;padding:12px 14px}
+.dot{width:6px;height:6px;background:#555;border-radius:50%;animation:bounce 1.2s infinite}
+.dot:nth-child(2){animation-delay:0.2s} .dot:nth-child(3){animation-delay:0.4s}
+@keyframes bounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-5px)}}
+.aria-chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 14px 0;flex-shrink:0}
+.chip{font-size:11px;padding:5px 11px;border-radius:20px;border:1px solid rgba(255,255,255,0.1);background:#1a2235;color:#8a9bb5;cursor:pointer;transition:all 0.15s;font-family:'Poppins',sans-serif}
+.chip:hover{border-color:var(--teal);color:#5EEAD4;background:rgba(14,165,160,0.08)}
+.aria-input{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#111827;border-top:1px solid rgba(255,255,255,0.06);flex-shrink:0}
+.aria-input input{flex:1;min-width:0;width:0;background:#1a2235;border:1px solid rgba(255,255,255,0.08);border-radius:22px;padding:9px 14px;color:#E8EDF5;font-size:13px;font-family:'Poppins',sans-serif;outline:none;transition:border-color 0.15s;overflow:hidden;text-overflow:ellipsis}
+.aria-input input:focus{border-color:rgba(14,165,160,0.5)} .aria-input input::placeholder{color:#444}
+.aria-send{width:38px;height:38px;border-radius:50%;background:var(--teal);color:#fff;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.15s}
+.aria-send:hover{background:var(--teal-h);transform:scale(1.05)} .aria-send svg{width:16px;height:16px}
+.aria-welcome{text-align:center;padding:18px 12px 8px;color:#444;font-size:12px;line-height:1.6}
+.aria-welcome strong{display:block;font-size:14px;color:#8a9bb5;margin-bottom:4px}
+.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%) translateY(16px);background:#111827;color:#fff;padding:10px 20px;border-radius:8px;font-size:13px;font-weight:500;opacity:0;pointer-events:none;transition:all 0.25s;z-index:600;white-space:nowrap;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:640px){.header{padding:0 14px;gap:10px}.search-wrap{max-width:none}.logo-text{display:none}main{padding:16px 14px 100px}.products-grid{grid-template-columns:repeat(2,1fr);gap:12px}.hero{padding:28px 16px}.hero::after{display:none}.hero-stats{gap:16px}.nav-strip{padding:0 14px}.aria-panel{right:0;border-radius:20px 20px 0 0;bottom:80px;width:100vw}}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <a class="logo" onclick="goHome();return false" href="#">
+    <div class="logo-box">MY</div>
+    <span class="logo-text">MyKart<span>.com</span></span>
+  </a>
+  <div class="search-wrap">
+    <input id="searchInput" type="text" placeholder="Search baseball, cricket, guitars, travel gear…" oninput="applyFilters()">
+  </div>
+  <div class="header-right">
+    <button class="hbtn" onclick="openCart()">🛒 Cart <span class="cart-badge" id="cartCount">0</span></button>
+    <button class="hbtn teal" id="signinBtn" onclick="openAuth()">Sign In</button>
+    <div class="account-wrap" id="accountWrap" style="display:none">
+      <button class="hbtn" id="accountBtn" onclick="toggleAccountDd(event)">👤 <span id="accountName">Account</span> ▾</button>
+      <div class="account-dd" id="accountDd">
+        <div class="dd-name" id="ddName"></div>
+        <a href="#" onclick="showOrders();return false">📦 My Orders</a>
+        <a href="#" onclick="doLogout();return false">🚪 Sign Out</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="nav-strip">
+  <div class="nav-pill active" onclick="filterCat('all',this)">All</div>
+  <div class="nav-pill" onclick="filterCat('baseball',this)">⚾ Baseball</div>
+  <div class="nav-pill" onclick="filterCat('cricket',this)">🏏 Cricket</div>
+  <div class="nav-pill" onclick="filterCat('travel',this)">✈️ Travel</div>
+  <div class="nav-pill" onclick="filterCat('guitar',this)">🎸 Guitar</div>
+  <div class="nav-pill" onclick="filterCat('music',this)">🎤 Singing</div>
+  <div class="nav-pill" onclick="filterCat('history',this)">🏛️ Indian History</div>
+  <div class="nav-pill" onclick="filterCat('gym',this)">🏋️ Gym</div>
+  <div class="nav-pill" onclick="filterCat('running',this)">🏃 Running</div>
+</div>
+
+<div class="hero" id="heroSection">
+  <div class="hero-content">
+    <div class="hero-tag">🔥 Weekend Sale — Up to 60% Off</div>
+    <h1>Gear Up for<br><span>What You Love</span></h1>
+    <p>Baseball, cricket, travel, music, history — everything you're passionate about, all in one place.</p>
+    <button class="hero-cta" onclick="document.getElementById('shopSection').scrollIntoView({behavior:'smooth'})">Shop Now →</button>
+    <div class="hero-stats">
+      <div class="hero-stat"><strong>500K+</strong><span>Customers</span></div>
+      <div class="hero-stat"><strong>8 Categories</strong><span>Curated</span></div>
+      <div class="hero-stat"><strong>Free</strong><span>Shipping $50+</span></div>
+    </div>
+  </div>
+</div>
+
+<main>
+  <section id="shopSection">
+    <div class="section-hd"><h2 id="sectionLabel">Trending Products</h2><span id="sectionCount"></span></div>
+    <div class="products-grid" id="productsGrid"></div>
+  </section>
+  <section class="orders-section" id="ordersSection">
+    <div class="section-hd"><h2>My Orders</h2></div>
+    <div id="orderList"></div>
+  </section>
+</main>
+
+<div class="overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="drawer-hd"><h3>My Cart</h3><button class="close-x" onclick="closeCart()">✕</button></div>
+  <div class="cart-body" id="cartBody"><div class="cart-empty"><div>🛒</div><p>Your cart is empty</p></div></div>
+  <div class="cart-footer">
+    <div class="cart-total"><span>Total</span><strong id="cartTotal">$0.00</strong></div>
+    <div class="cart-sub" id="cartSavings"></div>
+    <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="authModal">
+  <div class="modal-box">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+      <div style="background:var(--teal);color:#fff;font-weight:800;font-size:13px;padding:3px 8px;border-radius:6px">MY</div>
+      <span style="font-weight:700;font-size:17px;color:var(--navy)">MyKart<span style="color:var(--teal)">.com</span></span>
+    </div>
+    <h3 id="authTitle">Welcome Back!</h3>
+    <p class="sub" id="authSub">Sign in to your MyKart account</p>
+    <div class="fld" id="nameField" style="display:none"><label>Full Name</label><input id="authName" placeholder="Your full name"></div>
+    <div class="fld"><label>Email</label><input id="authEmail" type="email" placeholder="email@example.com" autocomplete="email"></div>
+    <div class="fld"><label>Password</label><input id="authPw" type="password" placeholder="Enter password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doAuth()"></div>
+    <div class="err" id="authErr"></div>
+    <button class="modal-btn" id="authBtn" onclick="doAuth()">Sign In</button>
+    <div class="modal-switch" id="authSwitch">New to MyKart? <a href="#" onclick="switchMode();return false">Create account</a></div>
+    <a class="modal-close" onclick="closeAuth();return false">Close</a>
+  </div>
+</div>
+
+<div class="aria-fab" id="ariaFab">
+  <button class="aria-fab-btn" onclick="toggleAria()">🤖</button>
+  <div class="aria-fab-label">ARIA</div>
+</div>
+<div class="aria-panel" id="ariaPanel">
+  <div class="aria-hd">
+    <div class="aria-avatar">🤖</div>
+    <div class="aria-hd-info"><h4>ARIA Support</h4><span>AI Agent · Online</span></div>
+    <button class="aria-close" onclick="toggleAria()">✕</button>
+  </div>
+  <div class="aria-messages" id="ariaMessages">
+    <div class="aria-welcome"><strong>Hi! I'm ARIA 👋</strong>MyKart's AI support agent. Ask me about orders, refunds, or anything in the store.</div>
+    <div class="typing" id="ariaTyping"><div class="bubble"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div></div>
+  </div>
+  <div class="aria-chips" id="ariaChips">
+    <div class="chip" onclick="useChip(this)">Track my order</div>
+    <div class="chip" onclick="useChip(this)">Return policy</div>
+    <div class="chip" onclick="useChip(this)">Best cricket bats</div>
+    <div class="chip" onclick="useChip(this)">Guitar recommendations</div>
+  </div>
+  <div class="aria-input">
+    <input id="ariaInput" placeholder="Ask anything…" onkeydown="if(event.key==='Enter')sendAria()">
+    <button class="aria-send" onclick="sendAria()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+    </button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const P=[
+  {id:1, name:"Rawlings Official MLB Baseball (12-pack)",    cat:"baseball",e:"⚾",price:34.99, mrp:44.99, r:4.7,rv:8234, badge:"Best Seller"},
+  {id:2, name:"Louisville Slugger Meta Composite Bat (-3)",  cat:"baseball",e:"🏏",price:449.99,mrp:549.99,r:4.8,rv:3120, badge:"Pro Pick"},
+  {id:3, name:"Rawlings Heart of the Hide 12\" Glove",       cat:"baseball",e:"🧤",price:259.99,mrp:319.99,r:4.9,rv:5670, badge:"Top Rated"},
+  {id:4, name:"Nike Vapor Edge Pro Baseball Cleats",         cat:"baseball",e:"👟",price:99.99, mrp:129.99,r:4.5,rv:2340, badge:"23% off"},
+  {id:5, name:"Easton Ghost Advanced Batting Helmet",        cat:"baseball",e:"⛑️",price:74.99, mrp:89.99, r:4.4,rv:1890, badge:null},
+  {id:6, name:"Franklin Sports MLB Batting Practice Tee",    cat:"baseball",e:"🎯",price:29.99, mrp:39.99, r:4.3,rv:4560, badge:"25% off"},
+  {id:7, name:"SS Ton Pro Kashmir Willow Cricket Bat",       cat:"cricket", e:"🏏",price:89.99, mrp:129.99,r:4.5,rv:6780, badge:"Popular"},
+  {id:8, name:"Kookaburra Kahuna English Willow Bat",        cat:"cricket", e:"🏏",price:249.99,mrp:299.99,r:4.8,rv:3450, badge:"Premium"},
+  {id:9, name:"SG Test Cricket Whites Full Playing Kit",     cat:"cricket", e:"🥷",price:119.99,mrp:159.99,r:4.4,rv:2100, badge:"25% off"},
+  {id:10,name:"Dukes County Cricket Ball (6-pack)",          cat:"cricket", e:"🔴",price:49.99, mrp:64.99, r:4.7,rv:5600, badge:null},
+  {id:11,name:"Gray-Nicolls Velocity 2.0 Batting Gloves",   cat:"cricket", e:"🧤",price:54.99, mrp:74.99, r:4.6,rv:3200, badge:"27% off"},
+  {id:12,name:"Masuri Vision Series Steel Cricket Helmet",   cat:"cricket", e:"⛑️",price:159.99,mrp:189.99,r:4.9,rv:2890, badge:"Editor's Choice"},
+  {id:13,name:"Osprey Farpoint 40L Travel Backpack",         cat:"travel",  e:"🎒",price:189.99,mrp:230.00,r:4.8,rv:12400,badge:"Best Seller"},
+  {id:14,name:"Samsonite Omni PC 3-Piece Hardside Luggage",  cat:"travel",  e:"🧳",price:299.99,mrp:399.99,r:4.7,rv:8900, badge:"25% off"},
+  {id:15,name:"Anker 733 Power Bank 20000mAh GaN",           cat:"travel",  e:"🔋",price:55.99, mrp:79.99, r:4.6,rv:23400,badge:"30% off"},
+  {id:16,name:"Peak Design Travel Tripod Carbon Fibre",      cat:"travel",  e:"📷",price:599.99,mrp:699.99,r:4.9,rv:4560, badge:"Pro"},
+  {id:17,name:"Lonely Planet India Travel Guide 2024",       cat:"travel",  e:"🗺️",price:24.99, mrp:29.99, r:4.5,rv:6700, badge:null},
+  {id:18,name:"Eagle Creek Pack-It Cubes Set of 4",          cat:"travel",  e:"🗂️",price:39.99, mrp:49.99, r:4.6,rv:18900,badge:"20% off"},
+  {id:19,name:"Fender Player Stratocaster — Sonic Red",      cat:"guitar",  e:"🎸",price:849.99,mrp:949.99,r:4.8,rv:5670, badge:"Hot"},
+  {id:20,name:"Yamaha FG800 Acoustic Guitar",                cat:"guitar",  e:"🎸",price:249.99,mrp:329.99,r:4.7,rv:12300,badge:"Best Value"},
+  {id:21,name:"Ernie Ball Regular Slinky Strings (10-Pack)", cat:"guitar",  e:"🎶",price:49.99, mrp:69.99, r:4.9,rv:34500,badge:"29% off"},
+  {id:22,name:"Boss Katana-50 MkII Guitar Amplifier",        cat:"guitar",  e:"🔊",price:299.99,mrp:349.99,r:4.8,rv:4560, badge:null},
+  {id:23,name:"Fender Play Online Lessons 1-Year Pass",      cat:"guitar",  e:"💻",price:89.99, mrp:119.99,r:4.5,rv:8900, badge:"25% off"},
+  {id:24,name:"D'Addario Planet Waves Pro Guitar Capo",      cat:"guitar",  e:"🎵",price:14.99, mrp:19.99, r:4.7,rv:23400,badge:null},
+  {id:25,name:"Shure SM58 Dynamic Vocal Microphone",         cat:"music",   e:"🎤",price:99.99, mrp:129.99,r:4.8,rv:34500,badge:"Industry Standard"},
+  {id:26,name:"Sennheiser HD 280 Pro Monitoring Headphones", cat:"music",   e:"🎧",price:99.99, mrp:149.99,r:4.7,rv:18900,badge:"33% off"},
+  {id:27,name:"Focusrite Scarlett Solo 4th Gen Interface",   cat:"music",   e:"🎛️",price:119.99,mrp:149.99,r:4.9,rv:23400,badge:"New"},
+  {id:28,name:"Warm Audio WA-47jr Condenser Microphone",     cat:"music",   e:"🎙️",price:299.99,mrp:399.99,r:4.8,rv:5670, badge:"25% off"},
+  {id:29,name:"TC Helicon VoiceLive Play Vocal Processor",   cat:"music",   e:"🎚️",price:199.99,mrp:249.99,r:4.6,rv:3450, badge:null},
+  {id:30,name:"Rode NT1 5th Gen Studio Condenser Mic",       cat:"music",   e:"🎤",price:249.99,mrp:299.99,r:4.9,rv:8900, badge:"Editor's Pick"},
+  {id:31,name:"The Discovery of India — Jawaharlal Nehru",   cat:"history", e:"📖",price:18.99, mrp:24.99, r:4.8,rv:45600,badge:"Classic"},
+  {id:32,name:"India After Gandhi — Ramachandra Guha",       cat:"history", e:"📚",price:22.99, mrp:29.99, r:4.9,rv:34500,badge:"Must Read"},
+  {id:33,name:"The Great Mughals — Bamber Gascoigne",        cat:"history", e:"🏯",price:34.99, mrp:44.99, r:4.7,rv:8900, badge:null},
+  {id:34,name:"Freedom at Midnight — Lapierre & Collins",    cat:"history", e:"🌅",price:16.99, mrp:21.99, r:4.8,rv:23400,badge:"Bestseller"},
+  {id:35,name:"The Argumentative Indian — Amartya Sen",      cat:"history", e:"🎓",price:19.99, mrp:26.99, r:4.7,rv:12300,badge:null},
+  {id:36,name:"Ancient India — R.C. Majumdar (3 Vols)",      cat:"history", e:"🏛️",price:89.99, mrp:119.99,r:4.6,rv:6780, badge:"Complete Set"},
+  {id:37,name:"Rogue Ohio Power Bar — Stainless Steel",      cat:"gym",     e:"🏋️",price:349.99,mrp:399.99,r:4.9,rv:8900, badge:"Pro Grade"},
+  {id:38,name:"Bowflex SelectTech 552 Adjustable Dumbbells", cat:"gym",     e:"💪",price:379.99,mrp:549.99,r:4.8,rv:23400,badge:"31% off"},
+  {id:39,name:"Optimum Nutrition Gold Standard Whey 5lb",    cat:"gym",     e:"🥛",price:59.99, mrp:79.99, r:4.7,rv:56700,badge:"Best Seller"},
+  {id:40,name:"Gymshark Vital Seamless 2.0 Training Set",    cat:"gym",     e:"👕",price:74.99, mrp:94.99, r:4.5,rv:34500,badge:"21% off"},
+  {id:41,name:"TRX PRO4 Suspension Training System",         cat:"gym",     e:"🤸",price:189.99,mrp:249.99,r:4.8,rv:12300,badge:"Popular"},
+  {id:42,name:"Garmin HRM-Pro Plus Heart Rate Monitor",      cat:"gym",     e:"⌚",price:129.99,mrp:149.99,r:4.7,rv:8900, badge:null},
+  {id:43,name:"Nike Vaporfly 3 Road Racing Shoes",           cat:"running", e:"👟",price:249.99,mrp:279.99,r:4.8,rv:18900,badge:"Race Day"},
+  {id:44,name:"Brooks Ghost 15 Daily Trainer",               cat:"running", e:"👟",price:139.99,mrp:159.99,r:4.9,rv:34500,badge:"Best Seller"},
+  {id:45,name:"Garmin Forerunner 265 GPS Running Watch",     cat:"running", e:"⌚",price:449.99,mrp:499.99,r:4.8,rv:12300,badge:"New"},
+  {id:46,name:"Nathan VaporAir 7L Running Vest",             cat:"running", e:"🎽",price:109.99,mrp:139.99,r:4.7,rv:8900, badge:"21% off"},
+  {id:47,name:"On Running Cloudmonster 2",                   cat:"running", e:"☁️",price:169.99,mrp:189.99,r:4.7,rv:23400,badge:null},
+  {id:48,name:"Maurten Drink Mix 320 CAF 100 (14 sachets)",  cat:"running", e:"⚡",price:54.99, mrp:64.99, r:4.6,rv:6780, badge:"Race Fuel"},
+];
+
+let cart=[],activeCat='all',isSignin=true,ordersOpen=false;
+const fmt=n=>'$'+n.toFixed(2);
+const pct=(p,m)=>m>p?Math.round((m-p)/m*100)+'% off':null;
+
+function renderProducts(list){
+  const g=document.getElementById('productsGrid');
+  if(!list.length){g.innerHTML='<p style="color:var(--muted);padding:40px 0;grid-column:1/-1">No products found.</p>';return}
+  g.innerHTML=list.map(p=>{
+    const off=p.badge||pct(p.price,p.mrp);
+    return`<div class="product-card" onclick="addToCart(${p.id})">
+      <div class="product-img"><span>${p.e}</span>${off?`<div class="badge">${off}</div>`:''}</div>
+      <div class="product-body">
+        <div class="product-cat">${p.cat}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-rating"><span class="stars">${'★'.repeat(Math.round(p.r))}${'☆'.repeat(5-Math.round(p.r))}</span><span class="review-count">${p.r} (${p.rv.toLocaleString()})</span></div>
+        <div class="product-price"><span class="price-cur">${fmt(p.price)}</span>${p.mrp>p.price?`<span class="price-mrp">${fmt(p.mrp)}</span><span class="price-off">${pct(p.price,p.mrp)}</span>`:''}</div>
+        <button class="add-btn" onclick="event.stopPropagation();addToCart(${p.id})">Add to Cart</button>
+      </div></div>`;
+  }).join('');
+}
+
+function filterCat(cat,el){
+  activeCat=cat;
+  document.querySelectorAll('.nav-pill').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');applyFilters();
+}
+function applyFilters(){
+  const q=(document.getElementById('searchInput').value||'').toLowerCase();
+  let list=P;
+  if(activeCat!=='all') list=list.filter(p=>p.cat===activeCat);
+  if(q) list=list.filter(p=>p.name.toLowerCase().includes(q)||p.cat.includes(q));
+  const names={all:'Trending Products',baseball:'⚾ Baseball',cricket:'🏏 Cricket',travel:'✈️ Travel',guitar:'🎸 Guitar',music:'🎤 Singing & Music',history:'🏛️ Indian History',gym:'🏋️ Gym',running:'🏃 Running'};
+  document.getElementById('sectionLabel').textContent=names[activeCat]||activeCat;
+  document.getElementById('sectionCount').textContent=q||activeCat!=='all'?`${list.length} results`:'';
+  renderProducts(list);
+}
+
+function addToCart(id){
+  const p=P.find(x=>x.id===id);if(!p)return;
+  const ex=cart.find(x=>x.id===id);
+  if(ex) ex.qty++;else cart.push({...p,qty:1});
+  updateCart();showToast(`${p.e} ${p.name.substring(0,28)}… added`);
+}
+function removeFromCart(id){cart=cart.filter(x=>x.id!==id);updateCart()}
+function updateCart(){
+  const n=cart.reduce((s,x)=>s+x.qty,0);
+  document.getElementById('cartCount').textContent=n;
+  const total=cart.reduce((s,x)=>s+x.price*x.qty,0);
+  const saved=cart.reduce((s,x)=>s+(x.mrp-x.price)*x.qty,0);
+  document.getElementById('cartTotal').textContent=fmt(total);
+  document.getElementById('cartSavings').textContent=saved>0?`You save ${fmt(saved)}!`:'';
+  const b=document.getElementById('cartBody');
+  if(!cart.length){b.innerHTML='<div class="cart-empty"><div>🛒</div><p>Your cart is empty</p></div>';return}
+  b.innerHTML=cart.map(x=>`<div class="cart-item"><div class="ci-icon">${x.e}</div><div class="ci-info"><div class="ci-name">${x.name.substring(0,38)}</div><div class="ci-qty">Qty: ${x.qty}</div></div><div class="ci-price">${fmt(x.price*x.qty)}</div><button class="ci-rm" onclick="removeFromCart(${x.id})">✕</button></div>`).join('');
+}
+function openCart(){document.getElementById('cartOverlay').classList.add('open');document.getElementById('cartDrawer').classList.add('open')}
+function closeCart(){document.getElementById('cartOverlay').classList.remove('open');document.getElementById('cartDrawer').classList.remove('open')}
+async function checkout(){
+  if(document.getElementById('signinBtn').style.display!=='none'){openAuth();showToast('Please sign in first');return}
+  if(!cart.length){showToast('Your cart is empty');return}
+  let placed=0;
+  for(const item of cart){
+    const r=await fetch('/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({product_name:item.name,product_price:Math.round(item.price*100),quantity:item.qty})});
+    if(r.ok)placed++;
+  }
+  cart=[];updateCart();closeCart();showToast(`🎉 ${placed} order(s) placed!`);
+}
+
+function openAuth(){isSignin=true;syncAuth();document.getElementById('authModal').classList.add('open')}
+function closeAuth(){document.getElementById('authModal').classList.remove('open');document.getElementById('authErr').classList.remove('show')}
+function switchMode(){isSignin=!isSignin;syncAuth()}
+function syncAuth(){
+  document.getElementById('authTitle').textContent=isSignin?'Welcome Back!':'Create Account';
+  document.getElementById('authSub').textContent=isSignin?'Sign in to your MyKart account':'Join the MyKart community';
+  document.getElementById('authBtn').textContent=isSignin?'Sign In':'Create Account';
+  document.getElementById('nameField').style.display=isSignin?'none':'block';
+  document.getElementById('authSwitch').innerHTML=isSignin?"New to MyKart? <a href='#' onclick='switchMode();return false'>Create account</a>":"Already have an account? <a href='#' onclick='switchMode();return false'>Sign in</a>";
+  document.getElementById('authErr').classList.remove('show');
+}
+async function doAuth(){
+  const email=document.getElementById('authEmail').value.trim();
+  const pw=document.getElementById('authPw').value;
+  const name=document.getElementById('authName').value.trim();
+  const errEl=document.getElementById('authErr');
+  errEl.classList.remove('show');
+  if(!email||!pw||(!isSignin&&!name)){errEl.textContent='Please fill all fields.';errEl.classList.add('show');return}
+  const r=await fetch(isSignin?'/api/auth/login':'/api/auth/signup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(isSignin?{email,password:pw}:{name,email,password:pw})});
+  const d=await r.json();
+  if(!r.ok){errEl.textContent=d.detail||'Something went wrong.';errEl.classList.add('show');return}
+  if(isSignin){setLoggedIn(d.name);closeAuth();showToast(`👋 Welcome back, ${d.name.split(' ')[0]}!`)}
+  else{showToast('Account created! Please sign in.');isSignin=true;syncAuth()}
+}
+function setLoggedIn(name){
+  document.getElementById('signinBtn').style.display='none';
+  document.getElementById('accountWrap').style.display='block';
+  document.getElementById('accountName').textContent=name.split(' ')[0];
+  document.getElementById('ddName').textContent='👤 '+name;
+}
+function toggleAccountDd(e){e.stopPropagation();document.getElementById('accountDd').classList.toggle('open')}
+document.addEventListener('click',()=>document.getElementById('accountDd').classList.remove('open'));
+async function doLogout(){
+  await fetch('/api/auth/logout',{method:'POST'});
+  document.getElementById('signinBtn').style.display='';
+  document.getElementById('accountWrap').style.display='none';
+  if(ordersOpen){ordersOpen=false;toggleOrdersView(false)}
+  showToast('Signed out. See you soon!');
+}
+
+async function showOrders(){
+  ordersOpen=!ordersOpen;toggleOrdersView(ordersOpen);
+  if(!ordersOpen)return;
+  const r=await fetch('/api/orders');const orders=await r.json();
+  const el=document.getElementById('orderList');
+  if(!orders.length){el.innerHTML='<p style="color:var(--muted);padding:20px 0">No orders yet. Start shopping!</p>';return}
+  const em=n=>{n=n.toLowerCase();
+    if(/rawlings|louisville|easton|glove|cleat|baseball/.test(n))return'⚾';
+    if(/cricket|kookaburra|dukes|masuri|gray-nicolls|sg test/.test(n))return'🏏';
+    if(/osprey|samsonite|backpack|luggage|tripod|lonely planet|pack-it/.test(n))return'✈️';
+    if(/fender|yamaha|boss katana|ernie ball|capo|guitar/.test(n))return'🎸';
+    if(/shure|sennheiser|focusrite|rode|vocal|helicon|condenser/.test(n))return'🎤';
+    if(/nehru|india after|mughal|freedom at|argumentative|majumdar/.test(n))return'📚';
+    if(/rogue|bowflex|whey|gymshark|trx|heart rate/.test(n))return'🏋️';
+    if(/vaporfly|brooks|forerunner|running vest|cloudmonster|maurten/.test(n))return'🏃';
+    return'📦';};
+  const sc=s=>s==='refunded'?'s-refunded':s==='shipped'?'s-shipped':'s-confirmed';
+  el.innerHTML=orders.map(o=>`<div class="order-row">
+    <div class="order-emoji">${em(o.product_name)}</div>
+    <div class="order-info"><div class="order-id">${o.id}</div><div class="order-name">${o.product_name}</div><div class="order-date">${new Date(o.order_date).toLocaleDateString('en-US',{day:'numeric',month:'short',year:'numeric'})}</div></div>
+    <div class="order-price">$${(o.product_price/100).toFixed(2)}</div>
+    <span class="status-pill ${sc(o.status)}">${o.status}</span>
+    <a class="order-link" href="/orders/${o.id}">View →</a>
+  </div>`).join('');
+}
+function toggleOrdersView(show){
+  document.getElementById('ordersSection').style.display=show?'block':'none';
+  document.getElementById('shopSection').style.display=show?'none':'block';
+  document.getElementById('heroSection').style.display=show?'none':'block';
+}
+function goHome(){ordersOpen=false;toggleOrdersView(false);window.scrollTo({top:0,behavior:'smooth'})}
+
+let ariaOpen=false;
+function toggleAria(){ariaOpen=!ariaOpen;document.getElementById('ariaPanel').classList.toggle('open',ariaOpen)}
+function setTyping(v){document.getElementById('ariaTyping').classList.toggle('show',v);document.getElementById('ariaMessages').scrollTop=99999}
+function stripMd(t){return t.replace(/\|[^\n]+\|/g,'').replace(/[-]{3,}/g,'').replace(/#{1,6}\s+/g,'').replace(/\*\*(.+?)\*\*/g,'$1').replace(/\*(.+?)\*/g,'$1').replace(/`(.+?)`/g,'$1').replace(/^\s*[-•*]\s+/gm,'').replace(/^\s*\d+\.\s+/gm,'').replace(/\n{3,}/g,'\n\n').trim()}
+function appendMsg(text,role){
+  const msgs=document.getElementById('ariaMessages');
+  const clean=role==='bot'?stripMd(text):text;
+  const w=document.createElement('div');w.className=`amsg ${role}`;
+  const b=document.createElement('div');b.className='bubble';b.textContent=clean;
+  const ts=document.createElement('div');ts.className='ts';ts.textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+  w.appendChild(b);w.appendChild(ts);
+  msgs.insertBefore(w,document.getElementById('ariaTyping'));msgs.scrollTop=99999;
+}
+async function sendAria(){
+  const inp=document.getElementById('ariaInput');
+  const msg=inp.value.trim();if(!msg)return;
+  document.getElementById('ariaChips').style.display='none';
+  appendMsg(msg,'user');inp.value='';setTyping(true);
+  try{const r=await fetch('/api/agent/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:msg})});const d=await r.json();setTyping(false);appendMsg(d.reply,'bot')}
+  catch(e){setTyping(false);appendMsg('Connection error. Please try again.','bot')}
+}
+function useChip(el){document.getElementById('ariaInput').value=el.textContent;sendAria()}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000)}
+
+(async()=>{
+  renderProducts(P);
+  const r=await fetch('/api/auth/me');const d=await r.json();
+  if(d.authenticated)setLoggedIn(d.name);
+})();
+</script>
+</body>
+</html>

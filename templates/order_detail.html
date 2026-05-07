@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Order {{ order.id }} — MyKart</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#0F2044;--teal:#0EA5A0;--green:#16A34A;--bg:#F2F5F8;--surface:#fff;--text:#111827;--muted:#6B7280;--border:#E2E8F0;--radius:12px}
+body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.header{background:var(--navy);color:#fff;padding:0 24px;height:64px;display:flex;align-items:center;gap:16px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none}
+.logo-box{background:var(--teal);color:#fff;font-weight:800;font-size:14px;padding:4px 9px;border-radius:6px}
+.logo-text{color:#fff;font-weight:700;font-size:20px}
+.logo-text span{color:#5EEAD4}
+.back{margin-left:auto;display:flex;align-items:center;gap:6px;color:rgba(255,255,255,0.8);text-decoration:none;font-size:14px;transition:color 0.15s}
+.back:hover{color:#fff}
+main{padding:32px 24px;max-width:640px;margin:0 auto}
+.card{background:var(--surface);border-radius:16px;border:1px solid var(--border);overflow:hidden;box-shadow:0 2px 20px rgba(0,0,0,0.06)}
+.card-hero{background:linear-gradient(135deg,#0F2044,#0C2E4A);padding:28px 28px 24px;display:flex;align-items:center;gap:18px}
+.order-emoji{font-size:52px;background:rgba(255,255,255,0.1);padding:12px;border-radius:14px}
+.card-hero-text h2{font-size:18px;font-weight:800;color:#fff;margin-bottom:4px}
+.card-hero-text p{font-size:12px;color:rgba(255,255,255,0.55);font-family:monospace;letter-spacing:0.5px}
+.status-hero{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px}
+.s-confirmed{background:rgba(59,130,246,0.2);color:#93C5FD}
+.s-refunded{background:rgba(22,163,74,0.2);color:#86EFAC}
+.s-shipped{background:rgba(245,158,11,0.2);color:#FCD34D}
+.details{padding:0 28px}
+.detail-row{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid var(--border)}
+.detail-row:last-child{border-bottom:none}
+.detail-row .lbl{font-size:13px;color:var(--muted)}
+.detail-row .val{font-size:14px;font-weight:600;text-align:right;max-width:60%}
+.refund-banner{margin:24px 28px;background:#D1FAE5;border:1px solid #A7F3D0;border-radius:12px;padding:14px 16px;font-size:13px;color:#065F46;font-weight:500}
+.card-footer{padding:20px 28px;display:flex;gap:10px}
+.btn{flex:1;padding:12px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;font-family:'Poppins',sans-serif;transition:all 0.15s;border:none}
+.btn-primary{background:var(--navy);color:#fff}
+.btn-primary:hover{background:#091530}
+.btn-outline{background:transparent;color:var(--teal);border:1.5px solid var(--teal)}
+.btn-outline:hover{background:var(--teal);color:#fff}
+@media(max-width:480px){.card-hero{flex-direction:column;text-align:center}.card-footer{flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="header">
+  <a class="logo" href="/"><div class="logo-box">MY</div><span class="logo-text">MyKart<span>.com</span></span></a>
+  <a class="back" href="/">← Back to Store</a>
+</header>
+<main>
+  <div class="card">
+    <div class="card-hero">
+      <div class="order-emoji">
+        {% set n = order.product_name.lower() %}
+        {% if 'rawlings' in n or 'louisville' in n or 'easton' in n or 'baseball' in n or 'glove' in n %}⚾
+        {% elif 'cricket' in n or 'kookaburra' in n or 'dukes' in n or 'masuri' in n or 'gray' in n or 'sg test' in n %}🏏
+        {% elif 'osprey' in n or 'samsonite' in n or 'backpack' in n or 'luggage' in n or 'lonely planet' in n or 'tripod' in n %}✈️
+        {% elif 'fender' in n or 'yamaha' in n or 'guitar' in n or 'boss katana' in n or 'ernie ball' in n or 'capo' in n %}🎸
+        {% elif 'shure' in n or 'sennheiser' in n or 'focusrite' in n or 'rode' in n or 'vocal' in n or 'condenser' in n %}🎤
+        {% elif 'nehru' in n or 'india after' in n or 'mughal' in n or 'midnight' in n or 'argumentative' in n or 'majumdar' in n %}📚
+        {% elif 'rogue' in n or 'bowflex' in n or 'whey' in n or 'gymshark' in n or 'trx' in n %}🏋️
+        {% elif 'vaporfly' in n or 'brooks' in n or 'forerunner' in n or 'running' in n or 'cloudmonster' in n or 'maurten' in n %}🏃
+        {% else %}📦{% endif %}
+      </div>
+      <div class="card-hero-text">
+        <h2>{{ order.product_name }}</h2>
+        <p>{{ order.id }}</p>
+        <div class="status-hero s-{{ order.status }}">
+          {% if order.status == 'confirmed' %}✓ Order Confirmed
+          {% elif order.status == 'refunded' %}✅ Refunded
+          {% elif order.status == 'shipped' %}🚚 Shipped
+          {% else %}{{ order.status }}{% endif %}
+        </div>
+      </div>
+    </div>
+    <div class="details">
+      <div class="detail-row"><span class="lbl">Order ID</span><span class="val" style="font-family:monospace;font-size:13px">{{ order.id }}</span></div>
+      <div class="detail-row"><span class="lbl">Product</span><span class="val">{{ order.product_name }}</span></div>
+      <div class="detail-row"><span class="lbl">Amount Paid</span><span class="val">${{ "%.2f"|format(order.product_price / 100) }}</span></div>
+      <div class="detail-row"><span class="lbl">Quantity</span><span class="val">{{ order.quantity }}</span></div>
+      <div class="detail-row"><span class="lbl">Order Date</span><span class="val">{{ order.order_date[:10] }}</span></div>
+      <div class="detail-row"><span class="lbl">Status</span><span class="val">{{ order.status | capitalize }}</span></div>
+      {% if order.refunded_at %}<div class="detail-row"><span class="lbl">Refunded On</span><span class="val">{{ order.refunded_at[:19].replace("T"," ") }}</span></div>{% endif %}
+    </div>
+    {% if order.status == 'refunded' %}
+    <div class="refund-banner">✅ Your refund has been processed. Amount will reflect within 5–7 business days.</div>
+    {% endif %}
+    <div class="card-footer">
+      <button class="btn btn-primary" onclick="window.location='/'">Continue Shopping</button>
+      {% if order.status != 'refunded' %}<button class="btn btn-outline" onclick="window.location='/'">Request Refund via ARIA</button>{% endif %}
+    </div>
+  </div>
+</main>
+</body>
+</html>
